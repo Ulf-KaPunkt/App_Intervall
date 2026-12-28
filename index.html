@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111b29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Intervalltimer</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#101722;--panel:#192433;--panel2:#202d3d;--line:#344264;--fg:#f1f5fb;--muted:#a9b5c5;--accent:#4ce1a6;--phase:#4ce1a6;--danger:#ff8c90;--amber:#ffd071}
+*{box-sizing:border-box}html{background:var(--bg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--fg);font-size:16px}body{margin:0;min-height:100vh;padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px,env(safe-area-inset-left));background:radial-gradient(ellipse at 25% 0,#223548 0,transparent 58%),var(--bg)}
+button,input,select{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--fg);font-weight:650;padding:10px 15px;touch-action:manipulation}button:active{transform:translateY(1px)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button:disabled{opacity:.42;cursor:default;transform:none}button.primary{background:var(--accent);color:#08241b;border:0}button.danger{color:var(--danger)}button.small{font-size:.92rem;padding:8px 12px}input,select{display:block;width:100%;min-height:46px;color:var(--fg);background:#121c29;border:1px solid var(--line);border-radius:10px;padding:10px 12px}input[type=number]{font-variant-numeric:tabular-nums}input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--accent);margin:0}input[type=range]{accent-color:var(--accent);min-height:32px;padding:0;border:0}label{display:block;color:var(--muted);font-size:.86rem;font-weight:650;letter-spacing:.01em}label input,label select{margin-top:7px}.wrap{max-width:1060px;margin:auto;padding:21px 0 34px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:21px;gap:12px}h1{font-size:1.55rem;letter-spacing:-.04em;margin:0}h2{font-size:1.12rem;letter-spacing:-.01em;margin:0}p{margin:0}header .sub{font-size:.8rem;color:var(--muted);margin-top:4px}.layout{display:grid;grid-template-columns:1.08fr 1fr;gap:20px;align-items:start}.panel{background:var(--panel);border:1px solid #2a384b;border-radius:20px;padding:23px;box-shadow:0 12px 30px #0002}.timer{text-align:center;position:sticky;top:15px;overflow:hidden}.phasebar{height:5px;border-radius:8px;background:var(--phase);position:absolute;top:0;left:0;right:0;transition:background .15s}.timer-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:.85rem;font-weight:650;text-align:left}.timer-top .profile{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%}.status-pill{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}.dot{width:7px;height:7px;background:var(--phase);border-radius:50%}.clock-area{padding:27px 0 17px}.phase-name{font-size:1.24rem;line-height:1.2;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--phase);min-height:1.5em}.clock{font-size:clamp(4.5rem,11vw,7.3rem);line-height:1.17;letter-spacing:-.085em;font-weight:780;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:.085em;min-height:1.15em}.clock.compact{font-size:clamp(2.6rem,9vw,4.7rem);letter-spacing:-.055em}.exercise{font-size:1.1rem;font-weight:700;min-height:1.4em;overflow-wrap:anywhere}.next{font-size:.85rem;color:var(--muted);margin-top:6px;min-height:1.3em;overflow-wrap:anywhere}.track{height:9px;border-radius:10px;background:#0d1623;overflow:hidden}.track>div{height:100%;width:0;background:var(--phase);border-radius:10px;transition:width .12s linear,background .15s}.meta{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums;margin:10px 0 19px}.meta strong{color:var(--fg)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.main-action{grid-column:1/-1;font-size:1.22rem;min-height:62px}.audio{margin-top:20px;border-top:1px solid #314055;padding-top:16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 14px;text-align:left}.check{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:600;color:var(--fg)}.check input{margin:0}.volume{display:flex;gap:10px;align-items:center;grid-column:1/-1;color:var(--muted);font-size:.86rem}.volume input{flex:1}.volume output{min-width:43px;text-align:right;font-variant-numeric:tabular-nums}.hint{font-size:.78rem;line-height:1.4;color:var(--muted);grid-column:1/-1}.config{display:flex;flex-direction:column;gap:18px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.profile-row{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}.full{grid-column:1/-1}.rule{height:1px;background:#304054}.total{display:flex;justify-content:space-between;align-items:center;background:#111c29;border-radius:11px;padding:14px;gap:12px;font-size:.86rem;color:var(--muted)}.total strong{font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--fg)}.save-row{display:grid;grid-template-columns:1fr auto;gap:9px}.status{font-size:.82rem;color:var(--muted);min-height:1.2em;line-height:1.35}.status.error{color:var(--danger)}.status.success{color:var(--accent)}.details{display:grid;gap:8px;max-height:300px;overflow:auto;padding-right:2px}.exercise-row{display:grid;grid-template-columns:29px 1fr 78px;align-items:center;gap:7px}.exercise-row input{min-height:40px;padding:8px;font-size:.89rem}.exercise-row span{color:var(--muted);font-size:.82rem}.detail-head{font-size:.76rem;color:var(--muted);padding:0 4px;display:grid;grid-template-columns:29px 1fr 78px;gap:7px}.hidden{display:none!important}.config fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;gap:18px}.config fieldset:disabled{opacity:.58}.footer{text-align:center;font-size:.75rem;color:var(--muted);margin-top:17px}
+@media(max-width:740px){.wrap{padding-top:17px}.layout{grid-template-columns:1fr;gap:14px}.timer{position:relative;top:0}.panel{padding:19px;border-radius:17px}.clock-area{padding:18px 0 15px}.clock{font-size:clamp(5rem,17vw,7.2rem)}header{margin-bottom:13px}.timer-top{font-size:.78rem}.audio{margin-top:16px}.config{gap:15px}.config fieldset{gap:15px}}
+@media(max-width:350px){.panel{padding:14px}.fields{gap:12px 9px}.clock{font-size:4.7rem}button{padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>Intervalltimer</h1></div></header>
+<main class="layout">
+<section class="panel timer" id="timerPanel" aria-label="Intervalltimer">
+<div class="phasebar"></div>
+<div class="timer-top"><span class="profile" id="timerProfile">Neues Workout</span><span class="status-pill"><span class="dot"></span><span id="timerStatus">Bereit</span></span></div>
+<div class="clock-area">
+<div class="phase-name" id="phase" aria-live="polite">Bereit</div>
+<div class="clock" id="clock" role="timer" aria-label="Verbleibende Zeit">00:10</div>
+<div id="exercise" class="exercise">Workout starten</div>
+<div id="next" class="next">Vorbereitung beginnt nach Start.</div>
+</div>
+<div class="track" role="progressbar" aria-label="Workout-Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="progressFill"></div></div>
+<div class="meta"><span id="exerciseCount">Übung <strong>– / 8</strong></span><span>Rest: <strong id="remaining">07:50</strong></span></div>
+<div class="actions">
+<button class="primary main-action" id="startBtn" type="button">Start</button>
+<button id="resetBtn" type="button" disabled>Zurücksetzen</button>
+<button id="skipBtn" type="button" disabled>Weiter ›</button>
+</div>
+<div class="audio">
+<label class="check"><input id="soundEnabled" type="checkbox" checked> Signalton</label>
+<button type="button" class="small" id="testSound">Ton testen</button>
+<label class="volume" for="volume">Lautstärke <input id="volume" type="range" min="0" max="100" step="5" value="100"><output id="volOut">100 %</output></label>
+<p id="wakeStatus" class="hint">Bildschirm wird während des Workouts möglichst wach gehalten.</p>
+</div>
+</section>
+<section class="panel config" aria-label="Workouts">
+<div class="section-title"><h2>Meine Workouts</h2><button class="small" id="newBtn" type="button">+ Neu</button></div>
+<fieldset id="editor">
+<div class="profile-row"><label>Gespeichertes Workout<select id="profileSelect"><option value="">Neues Workout</option></select></label><button class="small" id="deleteBtn" type="button" disabled>Löschen</button></div>
+<div class="rule"></div>
+<div class="fields">
+<label class="full">Name des Workouts<input id="name" maxlength="80" placeholder="z. B. Erwärmung" autocomplete="off"></label>
+<label>Vorbereitung (Sek.)<input id="prep" type="number" min="0" max="3600" step="1" value="10" inputmode="numeric"></label>
+<label>Anzahl Übungen<input id="count" type="number" min="1" max="99" step="1" value="8" inputmode="numeric"></label>
+<label>Übungsdauer (Sek.)<input id="work" type="number" min="1" max="3600" step="1" value="40" inputmode="numeric"></label>
+<label>Pause (Sek.)<input id="rest" type="number" min="0" max="3600" step="1" value="20" inputmode="numeric"></label>
+</div>
+<label class="check"><input type="checkbox" id="individual"> Übungen einzeln benennen / Dauer festlegen</label>
+<div id="detailWrap" class="hidden"><div class="detail-head"><span>Nr.</span><span>Name (optional)</span><span>Sek.</span></div><div class="details" id="details"></div></div>
+<div class="total"><span>Gesamtdauer inklusive Vorbereitung</span><strong id="total">07:50</strong></div>
+<div class="save-row"><button id="saveBtn" class="primary" type="button">Workout speichern</button><button id="copyBtn" type="button" disabled>Duplizieren</button></div>
+<div id="saveStatus" class="status" role="status">Workouts bleiben auf diesem Gerät gespeichert.</div>
+</fieldset>
+</section>
+</main>
+<p class="footer">Nach der letzten Übung endet das Workout ohne zusätzliche Pause.</p>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const STORAGE='ulf.intervalltimer.workouts.v1', SETTINGS='ulf.intervalltimer.settings.v1';
+const defaults=()=>({id:'',name:'',prep:10,count:8,work:40,rest:20,individual:false,exercises:[]});
+const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
+const integer=(x,min,max,fallback)=>x!==''&&Number.isFinite(Number(x))?clamp(Math.trunc(Number(x)),min,max):fallback;
+function fmt(s){s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')}
+function clean(p){const d=defaults();const out={id:String(p.id||''),name:String(p.name||'').slice(0,80),prep:integer(p.prep,0,3600,d.prep),count:integer(p.count,1,99,d.count),work:integer(p.work,1,3600,d.work),rest:integer(p.rest,0,3600,d.rest),individual:!!p.individual,exercises:[]};for(let i=0;i<out.count;i++){const e=p.exercises?.[i]||{};out.exercises.push({name:String(e.name||'').slice(0,80),duration:integer(e.duration,1,3600,out.work)})}return out}
+function readLocal(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
+let workouts=[];const saved=readLocal(STORAGE,[]);if(Array.isArray(saved)){workouts=saved.filter(p=>p&&p.id&&p.name).map(clean)}
+let settings=readLocal(SETTINGS,{});if(!settings||typeof settings!=='object')settings={};
+let current=defaults(), dirty=false;let run=null, timerId=null, wakeLock=null, wakePending=false;
+$('soundEnabled').checked=settings.sound!==false;$('volume').value=integer(settings.volume,0,100,100);$('volOut').textContent=$('volume').value+' %';
+function status(msg,kind=''){$('saveStatus').textContent=msg;$('saveStatus').className='status'+(kind?' '+kind:'')}
+function remember(){try{localStorage.setItem(SETTINGS,JSON.stringify({sound:$('soundEnabled').checked,volume:Number($('volume').value),last:current.id}));return true}catch{return false}}
+function persist(next){try{localStorage.setItem(STORAGE,JSON.stringify(next));workouts=next;return true}catch{status('Speichern fehlgeschlagen: Gerätespeicher ist nicht verfügbar.','error');return false}}
+function makeId(){return globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)}
+function renderSelect(){const s=$('profileSelect');s.replaceChildren(new Option('Neues Workout',''));for(const p of workouts)s.add(new Option(p.name,p.id));s.value=current.id;$('deleteBtn').disabled=!current.id;$('copyBtn').disabled=!current.id}
+function renderDetails(){const host=$('details');host.replaceChildren();$('detailWrap').classList.toggle('hidden',!current.individual);
+ if(!current.individual)return;
+ for(let i=0;i<current.count;i++){const row=document.createElement('div');row.className='exercise-row';const n=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');const name=document.createElement('input');name.type='text';name.maxLength=80;name.placeholder='Übung '+(i+1);name.value=current.exercises[i].name;name.setAttribute('aria-label','Name Übung '+(i+1));const dur=document.createElement('input');dur.type='number';dur.min=1;dur.max=3600;dur.step=1;dur.inputMode='numeric';dur.value=current.exercises[i].duration;dur.setAttribute('aria-label','Dauer Übung '+(i+1)+' in Sekunden');name.addEventListener('input',()=>{current.exercises[i].name=name.value;markDirty()});dur.addEventListener('input',()=>{current.exercises[i].duration=integer(dur.value,1,3600,current.work);markDirty()});dur.addEventListener('change',()=>{dur.value=current.exercises[i].duration});row.append(n,name,dur);host.append(row)}
+}
+function phases(p){const list=[];if(p.prep)list.push({kind:'prep',duration:p.prep,number:0,label:'Vorbereitung'});for(let i=0;i<p.count;i++){const e=p.exercises[i]||{};const label=p.individual&&e.name.trim()?e.name.trim():'Übung '+(i+1);list.push({kind:'work',duration:p.individual?e.duration:p.work,number:i+1,label});if(i<p.count-1&&p.rest)list.push({kind:'rest',duration:p.rest,number:i+1,label:'Pause'})}return list}
+function totalSeconds(list){return list.reduce((sum,p)=>sum+p.duration,0)}
+function currentTotal(){return totalSeconds(phases(current))}
+function updatePreview(){ $('total').textContent=fmt(currentTotal());if(!run)renderTimer() }
+function fillEditor(){ $('name').value=current.name;$('prep').value=current.prep;$('count').value=current.count;$('work').value=current.work;$('rest').value=current.rest;$('individual').checked=current.individual;renderSelect();renderDetails();updatePreview()}
+function load(p){if(run?.state==='done')run=null;current=clean(p);dirty=false;fillEditor();remember();status(current.id?'Gespeichertes Workout geladen.':'Neues Workout erstellen.')}
+function markDirty(){if(run?.state==='done')run=null;dirty=true;status('Nicht gespeicherte Änderungen.');updatePreview()}
+function canLeave(){return !dirty||confirm('Nicht gespeicherte Änderungen verwerfen?')}
+$('profileSelect').addEventListener('change',()=>{const id=$('profileSelect').value;if(!canLeave()){$('profileSelect').value=current.id;return}load(workouts.find(p=>p.id===id)||defaults())});
+$('newBtn').addEventListener('click',()=>{if(run&&run.state!=='done')return;if(canLeave()){load(defaults());$('name').focus()}});
+$('name').addEventListener('input',()=>{current.name=$('name').value;markDirty()});
+for(const [id,min,max] of [['prep',0,3600],['count',1,99],['work',1,3600],['rest',0,3600]]){
+ $(id).addEventListener('input',()=>{const old=current[id],v=integer($(id).value,min,max,old);if(old===v)return;current[id]=v;if(id==='count'){while(current.exercises.length<v)current.exercises.push({name:'',duration:current.work});current.exercises.length=v;renderDetails()}if(id==='work'&&!current.individual){for(const e of current.exercises)e.duration=v}markDirty()});
+ $(id).addEventListener('change',()=>{$(id).value=current[id]});
+}
+$('individual').addEventListener('change',()=>{current.individual=$('individual').checked;renderDetails();markDirty()});
+function saveProfile(copy=false){const n=current.name.trim();if(!n){status('Bitte einen Namen für das Workout eingeben.','error');$('name').focus();return}let name=copy?n.slice(0,72)+' (Kopie)':n;let id=copy||!current.id?makeId():current.id;if(copy){let i=2;while(workouts.some(p=>p.name.toLowerCase()===name.toLowerCase()))name=n.slice(0,65)+' (Kopie '+(i++)+')'}
+ if(workouts.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase())){status('Ein Workout mit diesem Namen existiert bereits.','error');$('name').focus();return}
+ const p=clean({...current,id,name});const next=workouts.some(w=>w.id===id)?workouts.map(w=>w.id===id?p:w):[...workouts,p];if(!persist(next))return;load(p);status('„'+p.name+'“ gespeichert.','success')}
+$('saveBtn').addEventListener('click',()=>saveProfile());$('copyBtn').addEventListener('click',()=>saveProfile(true));
+$('deleteBtn').addEventListener('click',()=>{if(current.id&&confirm('Workout „'+current.name+'“ wirklich löschen?')){if(!persist(workouts.filter(p=>p.id!==current.id)))return;load(defaults());status('Workout gelöscht.','success')}});
+/* Short, original timer alert signals. Use media playback where supported; Web Audio fallback. */
+const soundPlayer=new Audio();soundPlayer.preload='auto';soundPlayer.playsInline=true;
+let audioContext=null;
+function wav(segments){const rate=22050;const size=segments.reduce((n,s)=>n+Math.round(s[1]*rate),0);const bytes=new Uint8Array(44+size*2),view=new DataView(bytes.buffer);const tag=(i,s)=>{for(let j=0;j<s.length;j++)bytes[i+j]=s.charCodeAt(j)};tag(0,'RIFF');view.setUint32(4,36+size*2,true);tag(8,'WAVE');tag(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);tag(36,'data');view.setUint32(40,size*2,true);let offset=44;for(const [freq,duration] of segments){const len=Math.round(duration*rate);for(let i=0;i<len;i++){const t=i/rate;const env=Math.min(1,t/.004,(duration-t)/.016);const sample=freq?(.73*Math.sin(2*Math.PI*freq*t)+.18*Math.sin(2*Math.PI*freq*2*t))*Math.max(0,env):0;view.setInt16(offset,Math.round(sample*32767),true);offset+=2}}return URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}))}
+const signals={tick:[[990,.085]],work:[[880,.17],[0,.055],[1320,.21]],rest:[[680,.25]],done:[[760,.18],[0,.08],[960,.18],[0,.08],[1300,.33]],prep:[[620,.15]]};
+const signalUrls=Object.fromEntries(Object.entries(signals).map(([k,s])=>[k,wav(s)]));
+function unlock(){try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!audioContext)audioContext=new C();if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{})}catch{}}
+function synth(kind){try{if(!audioContext||audioContext.state!=='running')return;let t=audioContext.currentTime;const volume=Number($('volume').value)/100;for(const [freq,sec] of signals[kind]){if(freq){const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='triangle';o.frequency.value=freq;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(volume*.55,t+.005);g.gain.setValueAtTime(volume*.55,t+Math.max(.006,sec-.015));g.gain.linearRampToValueAtTime(0,t+sec);o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+sec+.01)}t+=sec}}catch{}}
+function beep(kind){if(!$('soundEnabled').checked||Number($('volume').value)===0)return;try{soundPlayer.pause();soundPlayer.src=signalUrls[kind];soundPlayer.volume=Number($('volume').value)/100;const promise=soundPlayer.play();if(promise)promise.catch(e=>{if(e?.name!=='AbortError')synth(kind)})}catch{synth(kind)}try{if(kind==='work'||kind==='done')navigator.vibrate?.(kind==='done'?[150,80,150]:100)}catch{}}
+$('testSound').addEventListener('click',()=>{unlock();beep('work')});
+$('soundEnabled').addEventListener('change',()=>{if(!$('soundEnabled').checked)soundPlayer.pause();remember()});$('volume').addEventListener('input',()=>{$('volOut').textContent=$('volume').value+' %';soundPlayer.volume=Number($('volume').value)/100;remember()});
+async function keepAwake(){if(wakeLock||wakePending||!run||run.state==='done'||document.visibilityState!=='visible')return;if(!navigator.wakeLock){$('wakeStatus').textContent='Bildschirm-Wachhalten wird von diesem Browser nicht unterstützt.';return}wakePending=true;try{const lock=await navigator.wakeLock.request('screen');if(!run||run.state==='done'){await lock.release();return}wakeLock=lock;$('wakeStatus').textContent='Bildschirm bleibt während des Workouts wach.';lock.addEventListener('release',()=>{if(wakeLock===lock){wakeLock=null;$('wakeStatus').textContent='Bildschirm-Wachhalten derzeit nicht aktiv.'}})}catch{$('wakeStatus').textContent='Bildschirm-Wachhalten nicht verfügbar. Prüfe die Geräteeinstellungen.'}finally{wakePending=false}}
+function releaseAwake(){const lock=wakeLock;wakeLock=null;if(lock)lock.release().catch(()=>{});$('wakeStatus').textContent='Bildschirm wird während des Workouts möglichst wach gehalten.'}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run&&run.state!=='done'){tick();keepAwake()}});
+function hue(kind){return ({prep:'#ffd071',work:'#4ce1a6',rest:'#64b5ff',done:'#4ce1a6',ready:'#a9b5c5'})[kind]||'#a9b5c5'}
+function setEditorLocked(value){$('editor').disabled=value;$('newBtn').disabled=value}
+function renderTimer(){
+ const list=run?run.list:phases(current),p=run?.profile||current,total=totalSeconds(list);
+ const state=run?.state||'ready',item=state==='done'?null:list[run?.index||0];
+ const kind=state==='ready'?'ready':state==='done'?'done':item.kind;
+ const remaining=run?(state==='done'?0:run.remainingMs/1000):(item?.duration||0);
+ const left=run?(state==='done'?0:remaining+list.slice(run.index+1).reduce((s,i)=>s+i.duration,0)):total;
+ const now=state==='done'?p.count:item?.number||0;
+ const name=p.name.trim()||'Neues Workout';const nextItem=run?list[run.index+1]:item;
+ $('timerProfile').textContent=name;$('timerStatus').textContent=({ready:'Bereit',running:'Läuft',paused:'Pausiert',done:'Fertig'})[state];
+ $('timerPanel').style.setProperty('--phase',hue(kind));const phaseText=state==='ready'?'Bereit':state==='done'?'Geschafft!':state==='paused'?'Pausiert · '+({prep:'Vorbereitung',work:'Übung',rest:'Pause'})[item.kind]:({prep:'Vorbereitung',work:'Übung',rest:'Pause'})[item.kind];if($('phase').textContent!==phaseText)$('phase').textContent=phaseText;
+ $('clock').textContent=fmt(remaining);$('clock').classList.toggle('compact',fmt(remaining).length>5);$('exercise').textContent=state==='ready'?'Workout starten':state==='done'?'Workout abgeschlossen':item.label;
+ $('next').textContent=state==='done'?'Alle Übungen beendet.':nextItem?'Als Nächstes: '+nextItem.label+' · '+fmt(nextItem.duration):'Danach: Workout beendet';
+ $('exerciseCount').textContent='Übung '+(now||'–')+' / '+p.count;$('remaining').textContent=fmt(left);
+ const progress=total?clamp((total-left)/total*100,0,100):0;$('progressFill').style.width=progress+'%';$('progress').setAttribute('aria-valuenow',String(Math.round(progress)));
+ $('startBtn').textContent=state==='running'?'Pause':state==='paused'?'Fortsetzen':state==='done'?'Erneut starten':'Start';$('resetBtn').disabled=state==='ready';$('skipBtn').disabled=state==='ready'||state==='done';setEditorLocked(state==='running'||state==='paused');
+}
+function begin(){unlock();const p=clean(current);const list=phases(p);run={profile:p,list,index:0,state:'running',remainingMs:list[0].duration*1000,deadline:Date.now()+list[0].duration*1000,lastCount:Math.ceil(list[0].duration)};beep(list[0].kind);keepAwake();clearInterval(timerId);timerId=setInterval(tick,100);renderTimer()}
+function finish(){if(!run)return;run.state='done';run.remainingMs=0;clearInterval(timerId);timerId=null;releaseAwake();beep('done');renderTimer()}
+function tick(){if(!run||run.state!=='running')return;const was=run.index;const now=Date.now();while(now>=run.deadline){run.index++;if(run.index>=run.list.length){finish();return}run.deadline+=run.list[run.index].duration*1000;run.lastCount=0}
+ run.remainingMs=Math.max(0,run.deadline-now);if(run.index!==was){beep(run.list[run.index].kind);run.lastCount=Math.ceil(run.remainingMs/1000)}
+ else {const count=Math.ceil(run.remainingMs/1000);if(count<=3&&count>0&&count!==run.lastCount){run.lastCount=count;beep('tick')}}
+ renderTimer()
+}
+$('startBtn').addEventListener('click',()=>{unlock();if(!run||run.state==='done'){begin();return}if(run.state==='running'){tick();if(run.state==='done')return;run.state='paused';clearInterval(timerId);timerId=null;soundPlayer.pause();renderTimer()}else{run.deadline=Date.now()+run.remainingMs;run.state='running';timerId=setInterval(tick,100);keepAwake();renderTimer()}});
+$('resetBtn').addEventListener('click',()=>{clearInterval(timerId);timerId=null;run=null;soundPlayer.pause();releaseAwake();renderTimer()});
+$('skipBtn').addEventListener('click',()=>{if(!run||run.state==='done')return;run.index++;if(run.index>=run.list.length){finish();return}const item=run.list[run.index];run.remainingMs=item.duration*1000;run.deadline=Date.now()+run.remainingMs;run.lastCount=item.duration;if(run.state==='running')beep(item.kind);renderTimer()});
+const initial=workouts.find(p=>p.id===settings.last)||defaults();current=clean(initial);fillEditor();status(initial.id?'Gespeichertes Workout geladen.':'Workouts bleiben auf diesem Gerät gespeichert.');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
