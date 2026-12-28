@@ -1,4 +1,4 @@
-const CACHE='ulf-intervalltimer-v1';
+const CACHE='ulf-intervalltimer-v2';
 const URLS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(URLS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(name=>name.startsWith('ulf-intervalltimer-')&&name!==CACHE).map(name=>caches.delete(name)))).then(()=>self.clients.claim())));

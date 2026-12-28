@@ -1,4 +1,4 @@
-INTERVALLTIMER – Version 1
+INTERVALLTIMER – Version 2
 ========================
 
 Bereitstellung:
@@ -17,6 +17,8 @@ Workouts:
 - Workout speichern; anschließend über die Auswahlliste wieder aufrufen.
 - + Neu erstellt weitere Profile. Duplizieren legt eine Kopie an.
 - Zwischen Übungen gibt es die eingestellte Pause, nach der letzten nicht.
+- In den letzten fünf Sekunden jeder Phase ertönt je Sekunde ein kurzer,
+  dünnerer Signalton. Die kräftigen Töne beim Phasenwechsel bleiben erhalten.
 
 Daten:
 Die Workouts und Einstellungen liegen im lokalen Speicher des Browsers.
